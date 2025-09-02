@@ -1,0 +1,248 @@
+.traffic-simulation {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.simulation-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.simulation-header h2 {
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.mode-toggle {
+  display: flex;
+  background: #e2e8f0;
+  border-radius: 8px;
+  padding: 4px;
+}
+
+.toggle-btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: transparent;
+  color: #64748b;
+}
+
+.toggle-btn.active {
+  background: #3b82f6;
+  color: white;
+  box-shadow: 0 2px 4px rgba(59, 130, 246, 0.3);
+}
+
+.intersection-container {
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
+
+.intersection {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  background: #f1f5f9;
+  border-radius: 12px;
+  border: 2px solid #e2e8f0;
+}
+
+.lane {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.lane.north {
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.lane.south {
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.lane.east {
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lane.west {
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lane-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.vehicle-count {
+  background: #3b82f6;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  min-width: 30px;
+  text-align: center;
+}
+
+.traffic-light {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px;
+  background: #1e293b;
+  border-radius: 6px;
+}
+
+.light {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  opacity: 0.3;
+  transition: opacity 0.3s;
+}
+
+.light.red {
+  background-color: #ef4444;
+}
+
+.light.green {
+  background-color: #10b981;
+}
+
+.light.active {
+  opacity: 1;
+  box-shadow: 0 0 8px currentColor;
+}
+
+.intersection-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 2rem;
+  background: white;
+  padding: 12px;
+  border-radius: 50%;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.density-chart {
+  space-y: 16px;
+}
+
+.density-bar {
+  margin-bottom: 16px;
+}
+
+.lane-name {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-bottom: 4px;
+  color: #475569;
+}
+
+.bar-container {
+  position: relative;
+  height: 24px;
+  background: #e5e7eb;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 12px;
+  transition: all 0.5s ease;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 8px;
+  min-width: 40px;
+}
+
+.bar-value {
+  position: absolute;
+  right: 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: white;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.comparison-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.comparison-item {
+  padding: 20px;
+  border-radius: 8px;
+  border: 2px solid #e2e8f0;
+}
+
+.comparison-item h4 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #1e293b;
+}
+
+.progress-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.progress-item span {
+  min-width: 80px;
+  font-size: 0.875rem;
+  color: #64748b;
+}
+
+.progress-item .progress-bar {
+  flex: 1;
+}
+
+@media (max-width: 768px) {
+  .simulation-header {
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  .intersection {
+    width: 250px;
+    height: 250px;
+  }
+  
+  .comparison-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
